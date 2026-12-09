@@ -1,0 +1,32 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          124.97023,
+          10.35461
+        ]
+      },
+      "properties": {
+        "name": "Bontoc Rural Health Unit",
+        "facility_type": "Rural Health Unit",
+        "amenity": "doctors",
+        "address": "Poblacion, Bontoc, Southern Leyte, Philippines",
+        "barangay": "Poblacion",
+        "municipality": "Bontoc",
+        "operator": "Bontoc Municipal Health Office",
+        "ref": "DOH000000000007890",
+        "osm_type": "way",
+        "osm_id": 400222435,
+        "source": "OpenStreetMap contributors (ODbL)",
+        "source_url": "https://www.openstreetmap.org/way/400222435",
+        "coordinate_source": "https://mapcarta.com/W400222435",
+        "location_method": "Mapped building point (approximate)",
+        "verification": "Mapped location; operational status and access require LGU confirmation"
+      }
+    }
+  ]
+}

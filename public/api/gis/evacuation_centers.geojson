@@ -1,0 +1,210 @@
+{
+  "type": "FeatureCollection",
+  "name": "Bontoc mapped emergency shelters (unverified)",
+  "attribution": "© OpenStreetMap contributors, ODbL 1.0",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "way/332591678",
+      "properties": {
+        "addr:city": "Bontoc",
+        "addr:postcode": "6604",
+        "building": "roof",
+        "building:use": "civic",
+        "community_centre": "events_place",
+        "emergency:amenity": "social_facility",
+        "emergency:social_facility": "shelter",
+        "emergency:social_facility:for": "displaced",
+        "events_venue": "yes",
+        "layer": "1",
+        "leisure": "sports_hall",
+        "name": "Bontoc Covered Court",
+        "sport": "multi",
+        "osm_type": "way",
+        "osm_id": 332591678,
+        "source": "OpenStreetMap contributors (ODbL), extracted from supplied buildings.geojson",
+        "original_name": "Bontoc Covered Court",
+        "barangay": "Poblacion",
+        "municipality": "Bontoc",
+        "province": "Southern Leyte",
+        "address": "Poblacion, Bontoc, Southern Leyte, Philippines",
+        "facility_type": "OSM-mapped emergency shelter",
+        "status": "Unverified — confirm with Bontoc MDRRMO before dispatch",
+        "verification_status": "Not independently verified",
+        "source_url": "https://www.openstreetmap.org/way/332591678",
+        "coordinate_method": "Representative point inside source building footprint; not a verified entrance",
+        "barangay_method": "Point-in-polygon against supplied Bontoc boundary",
+        "license": "ODbL-1.0",
+        "license_url": "https://www.openstreetmap.org/copyright"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          124.9706783101503,
+          10.3545905
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/382284376",
+      "properties": {
+        "addr:street": "Divisoria Barangay Road",
+        "building": "roof",
+        "building:use": "civic",
+        "emergency:amenity": "social_facility",
+        "emergency:social_facility": "shelter",
+        "emergency:social_facility:for": "displaced",
+        "layer": "1",
+        "leisure": "sports_hall",
+        "name": "Divisoria Covered Court",
+        "sport": "multi",
+        "osm_type": "way",
+        "osm_id": 382284376,
+        "source": "OpenStreetMap contributors (ODbL), extracted from supplied buildings.geojson",
+        "original_name": "Divisoria Covered Court",
+        "barangay": "Divisoria",
+        "municipality": "Bontoc",
+        "province": "Southern Leyte",
+        "address": "Divisoria, Bontoc, Southern Leyte, Philippines",
+        "facility_type": "OSM-mapped emergency shelter",
+        "status": "Unverified — confirm with Bontoc MDRRMO before dispatch",
+        "verification_status": "Not independently verified",
+        "source_url": "https://www.openstreetmap.org/way/382284376",
+        "coordinate_method": "Representative point inside source building footprint; not a verified entrance",
+        "barangay_method": "Point-in-polygon against supplied Bontoc boundary",
+        "license": "ODbL-1.0",
+        "license_url": "https://www.openstreetmap.org/copyright"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          124.96276286566248,
+          10.34286685
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/399807403",
+      "properties": {
+        "addr:city": "Bontoc",
+        "addr:place": "Katambisan",
+        "addr:postcode": "6604",
+        "building": "roof",
+        "building:use": "civic",
+        "emergency:amenity": "social_facility",
+        "emergency:social_facility": "shelter",
+        "emergency:social_facility:for": "displaced",
+        "events_venue": "yes",
+        "layer": "1",
+        "leisure": "sports_hall",
+        "sport": "multi",
+        "osm_type": "way",
+        "osm_id": 399807403,
+        "source": "OpenStreetMap contributors (ODbL), extracted from supplied buildings.geojson",
+        "name": "Unnamed mapped shelter (Pong-on)",
+        "original_name": null,
+        "barangay": "Pong-on",
+        "municipality": "Bontoc",
+        "province": "Southern Leyte",
+        "address": "Pong-on, Bontoc, Southern Leyte, Philippines",
+        "facility_type": "OSM-mapped emergency shelter",
+        "status": "Unverified — confirm with Bontoc MDRRMO before dispatch",
+        "verification_status": "Not independently verified",
+        "source_url": "https://www.openstreetmap.org/way/399807403",
+        "coordinate_method": "Representative point inside source building footprint; not a verified entrance",
+        "barangay_method": "Point-in-polygon against supplied Bontoc boundary",
+        "license": "ODbL-1.0",
+        "license_url": "https://www.openstreetmap.org/copyright"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          124.89963821337275,
+          10.40362705
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/472845287",
+      "properties": {
+        "addr:city": "Bontoc",
+        "addr:place": "Purok 2",
+        "addr:postcode": "6606",
+        "addr:province": "Southern Leyte",
+        "building": "roof",
+        "building:use": "civic",
+        "emergency:amenity": "social_facility",
+        "emergency:social_facility": "shelter",
+        "emergency:social_facility:for": "displaced",
+        "layer": "1",
+        "leisure": "sports_hall",
+        "sport": "multi",
+        "osm_type": "way",
+        "osm_id": 472845287,
+        "source": "OpenStreetMap contributors (ODbL), extracted from supplied buildings.geojson",
+        "name": "Unnamed mapped shelter (Hibagwan)",
+        "original_name": null,
+        "barangay": "Hibagwan",
+        "municipality": "Bontoc",
+        "province": "Southern Leyte",
+        "address": "Hibagwan, Bontoc, Southern Leyte, Philippines",
+        "facility_type": "OSM-mapped emergency shelter",
+        "status": "Unverified — confirm with Bontoc MDRRMO before dispatch",
+        "verification_status": "Not independently verified",
+        "source_url": "https://www.openstreetmap.org/way/472845287",
+        "coordinate_method": "Representative point inside source building footprint; not a verified entrance",
+        "barangay_method": "Point-in-polygon against supplied Bontoc boundary",
+        "license": "ODbL-1.0",
+        "license_url": "https://www.openstreetmap.org/copyright"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          124.92204064906628,
+          10.36307865
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1289544834",
+      "properties": {
+        "building": "roof",
+        "building:use": "civic",
+        "emergency:amenity": "social_facility",
+        "emergency:social_facility": "shelter",
+        "emergency:social_facility:for": "displaced",
+        "height": "8",
+        "layer": "1",
+        "leisure": "sports_hall",
+        "name": "Banahao Sports Court",
+        "osm_type": "way",
+        "osm_id": 1289544834,
+        "source": "OpenStreetMap contributors (ODbL), extracted from supplied buildings.geojson",
+        "original_name": "Banahao Sports Court",
+        "barangay": "Banahao",
+        "municipality": "Bontoc",
+        "province": "Southern Leyte",
+        "address": "Banahao, Bontoc, Southern Leyte, Philippines",
+        "facility_type": "OSM-mapped emergency shelter",
+        "status": "Unverified — confirm with Bontoc MDRRMO before dispatch",
+        "verification_status": "Not independently verified",
+        "source_url": "https://www.openstreetmap.org/way/1289544834",
+        "coordinate_method": "Representative point inside source building footprint; not a verified entrance",
+        "barangay_method": "Point-in-polygon against supplied Bontoc boundary",
+        "license": "ODbL-1.0",
+        "license_url": "https://www.openstreetmap.org/copyright"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          124.8959053,
+          10.41871025
+        ]
+      }
+    }
+  ]
+}
