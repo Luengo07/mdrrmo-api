@@ -67,6 +67,16 @@ try {
     $del = $pdo->prepare('DELETE FROM public.emergency_incidents WHERE incident_id=:id AND reported_at=CAST(:ts AS timestamptz) RETURNING incident_id');
     $del->execute(['id'=>$id,'ts'=>$time]);
     if ((string)$del->fetchColumn() !== (string)$id) { $pdo->rollBack(); fail(409,'record_changed'); }
+    
+if ((int)$pdo->query(
+    'SELECT COUNT(*) FROM public.emergency_incidents'
+)->fetchColumn() === 0) {
+    $pdo->exec(
+        'ALTER SEQUENCE
+        public.emergency_incidents_incident_id_seq
+        RESTART WITH 1'
+    );
+}
     $pdo->commit();
     reply(200,['success'=>true,'deleted'=>true,'incident_id'=>$id,'reported_at'=>$time,'scope'=>'postgres_incident_and_database_photos','external_attachments_deleted'=>false]);
 } catch (Throwable $e) {
