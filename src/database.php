@@ -1,149 +1,38 @@
 <?php
 declare(strict_types=1);
-
-/**
-* MDRRMO Response Emergency System
-* API: Retrieve emergency reports for the Command Center
-*
-* Endpoint:
-* GET /api/incidents/list.php
-*
-* Optional filters:
-* ?status=reported
-* ?type=Flood
-* ?limit=100
-*/
-
-header('Content-Type: application/json; charset=utf-8');
-header('Access-Control-Allow-Origin: *');
-header('Access-Control-Allow-Methods: GET, OPTIONS');
-header('Access-Control-Allow-Headers: Content-Type, Authorization');
-header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
-
-function jsonResponse(int $statusCode, array $payload): void
-{
-   http_response_code($statusCode);
-
-   echo json_encode(
-       $payload,
-       JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE
-   );
-
-   exit;
-}
-
-// Handle browser CORS preflight requests.
-if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
-   http_response_code(204);
-   exit;
-}
-
-// This endpoint only accepts GET requests.
-if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
-   header('Allow: GET, OPTIONS');
-
-   jsonResponse(405, [
-       'success' => false,
-       'message' => 'Method not allowed. Use GET to retrieve incidents.'
-   ]);
-}
-
-// Load the PostgreSQL connection helper.
-require_once __DIR__ . '/db_connection.php';
-
+// Legacy incident view/list compatibility. No unauthenticated data access.
+require_once __DIR__.'/incident_auth.php';
+if (($_SERVER['REQUEST_METHOD']??'') !== 'GET') { header('Allow: GET'); incidentJson(405,['success'=>false,'error'=>'method_not_allowed']); }
+requireIncidentReadToken();
 try {
-   $pdo = getDatabaseConnection();
-
-   $sql = '
-       SELECT
-           incident_id,
-           emergency_type,
-           description,
-           persons_affected,
-           latitude,
-           longitude,
-           gps_accuracy,
-           status,
-           reported_at
-       FROM public.emergency_incidents
-       WHERE 1 = 1
-   ';
-
-   $params = [];
-
-   // Optional status filter.
-   if (isset($_GET['status']) && trim((string) $_GET['status']) !== '') {
-       $sql .= ' AND LOWER(status) = LOWER(:status)';
-       $params['status'] = trim((string) $_GET['status']);
-   }
-
-   // Optional emergency type filter.
-   if (isset($_GET['type']) && trim((string) $_GET['type']) !== '') {
-       $sql .= ' AND LOWER(emergency_type) = LOWER(:type)';
-       $params['type'] = trim((string) $_GET['type']);
-   }
-
-   $sql .= ' ORDER BY reported_at DESC NULLS LAST, incident_id DESC';
-
-   // Default to 100; maximum 500.
-   $requestedLimit = filter_input(
-       INPUT_GET,
-       'limit',
-       FILTER_VALIDATE_INT
-   );
-
-   if ($requestedLimit === false || $requestedLimit === null) {
-       $requestedLimit = 100;
-   }
-
-   $limit = max(1, min(500, $requestedLimit));
-   $sql .= ' LIMIT ' . $limit;
-
-   $stmt = $pdo->prepare($sql);
-   $stmt->execute($params);
-
-   $incidents = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-   // Return numeric fields as JSON numbers.
-   foreach ($incidents as &$incident) {
-       $incident['incident_id'] = (int) $incident['incident_id'];
-
-       foreach ([
-           'persons_affected',
-           'latitude',
-           'longitude',
-           'gps_accuracy'
-       ] as $field) {
-           if (
-               array_key_exists($field, $incident) &&
-               $incident[$field] !== null &&
-               $incident[$field] !== '' &&
-               is_numeric($incident[$field])
-           ) {
-               $incident[$field] = (float) $incident[$field];
-           }
-       }
-   }
-
-   unset($incident);
-
-   jsonResponse(200, [
-       'success' => true,
-       'message' => 'Emergency reports retrieved successfully.',
-       'count' => count($incidents),
-       'data' => $incidents
-   ]);
-
+    require_once __DIR__.'/db_connection.php';
+    $pdo=getDatabaseConnection();
+    $sql='SELECT incident_id, emergency_type, description, persons_affected, latitude, longitude, gps_accuracy, status, reported_at, updated_at, photo_path FROM public.emergency_incidents WHERE 1=1';
+    $params=[];
+    foreach (['status'=>'status','type'=>'emergency_type'] as $param=>$field) {
+        if (isset($_GET[$param])) {
+            if (!is_string($_GET[$param]) || strlen($_GET[$param])>100) incidentJson(400,['success'=>false,'error'=>'invalid_filter']);
+            if (trim($_GET[$param])!=='') { $sql.=" AND LOWER($field)=LOWER(:$param)"; $params[$param]=trim($_GET[$param]); }
+        }
+    }
+    $single=array_key_exists('id',$_GET);
+    if ($single) {
+        $id=filter_var($_GET['id'],FILTER_VALIDATE_INT,['options'=>['min_range'=>1]]);
+        if ($id===false) incidentJson(400,['success'=>false,'error'=>'invalid_incident_id']);
+        $sql.=' AND incident_id=:id'; $params['id']=$id;
+    }
+    $limit=filter_var($_GET['limit']??100,FILTER_VALIDATE_INT,['options'=>['min_range'=>1,'max_range'=>500]]);
+    if ($limit===false) incidentJson(400,['success'=>false,'error'=>'invalid_limit']);
+    $sql.=' ORDER BY reported_at DESC NULLS LAST, incident_id DESC LIMIT '.($single?1:$limit);
+    $stmt=$pdo->prepare($sql); $stmt->execute($params); $rows=$stmt->fetchAll(PDO::FETCH_ASSOC);
+    foreach ($rows as &$row) {
+        $row['incident_id']=(int)$row['incident_id']; $row['persons_affected']=(int)$row['persons_affected'];
+        foreach (['latitude','longitude','gps_accuracy'] as $field) if (isset($row[$field])&&is_numeric($row[$field])) $row[$field]=(float)$row[$field];
+    }
+    unset($row);
+    if ($single && !$rows) incidentJson(404,['success'=>false,'error'=>'incident_not_found']);
+    incidentJson(200,['success'=>true,'count'=>count($rows),'data'=>$single?$rows[0]:$rows]);
 } catch (Throwable $e) {
-   // Keep database and technical details in Render logs.
-   error_log(
-       'MDRRMO incident list API error: ' . $e->getMessage()
-   );
-
-   jsonResponse(500, [
-       'success' => false,
-       'message' => 'Unable to retrieve incident reports. Check the Render server logs.'
-   ]);
+    error_log('MDRRMO legacy view failure: '.get_class($e).' / '.$e->getCode());
+    incidentJson(503,['success'=>false,'error'=>'database_unavailable']);
 }
-
-
