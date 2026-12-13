@@ -1,26 +1,14 @@
 FROM php:8.3-apache
-
-# Install PostgreSQL development dependencies and PHP PDO driver
 RUN apt-get update \
    && apt-get install -y --no-install-recommends libpq-dev \
    && docker-php-ext-install pdo_pgsql \
    && a2enmod rewrite \
    && rm -rf /var/lib/apt/lists/*
-
-# Apache document root
 ENV APACHE_DOCUMENT_ROOT=/var/www/html
-
-# Copy public API files into Apache's document root
 COPY public/ /var/www/html/
-
-# Keep application/database code outside the public web directory
 COPY src/ /var/www/src/
-
-# Set ownership for the application files
-RUN chown -R www-data:www-data /var/www/html /var/www/src
-
-# Configure Apache to listen on Render's assigned port
-# Defaults to 10000 if PORT is not set
+RUN printf '%s\n' 'upload_max_filesize=5M' 'post_max_size=8M' 'max_file_uploads=1' 'memory_limit=128M' 'display_errors=Off' 'log_errors=On' > /usr/local/etc/php/conf.d/mdrrmo-uploads.ini \
+   && chown -R www-data:www-data /var/www/html /var/www/src
 RUN printf '%s\n' \
    '#!/bin/sh' \
    'set -eu' \
@@ -30,10 +18,5 @@ RUN printf '%s\n' \
    'exec apache2-foreground' \
    > /usr/local/bin/render-entrypoint \
    && chmod +x /usr/local/bin/render-entrypoint
-
-# Document the default container port
 EXPOSE 10000
-
-# Start Apache using Render's port
 CMD ["/usr/local/bin/render-entrypoint"]
-
