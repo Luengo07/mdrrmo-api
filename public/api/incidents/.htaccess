@@ -1,0 +1,3 @@
+<FilesMatch "^delete(-all)?[.]php$">
+    CGIPassAuth On
+</FilesMatch>
