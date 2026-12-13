@@ -47,6 +47,17 @@ try {
     if ($n!==$body['count'] || !hash_equals($snapshot,$body['snapshot'])) { $pdo->rollBack(); fail(409,'reports_changed'); }
     $deleted = $pdo->exec('DELETE FROM public.emergency_incidents');
     if ($deleted!==$n || (int)$pdo->query('SELECT count(*) FROM public.emergency_incidents')->fetchColumn()!==0) { $pdo->rollBack(); fail(409,'delete_count_mismatch'); }
+    
+if ((int)$pdo->query(
+    'SELECT COUNT(*) FROM public.emergency_incidents'
+)->fetchColumn() === 0) {
+    $pdo->exec(
+        'ALTER SEQUENCE
+        public.emergency_incidents_incident_id_seq
+        RESTART WITH 1'
+    );
+}
+
     $pdo->commit();
     reply(200,['success'=>true,'deleted'=>true,'deleted_count'=>$deleted,'scope'=>'postgres_incidents_only','external_attachments_deleted'=>false]);
 } catch (Throwable $e) {
